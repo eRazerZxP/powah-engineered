@@ -1,4 +1,5 @@
 # Changelog
+# 1.1.0 - Added auto import for the Energizing Orb
 
 ## 1.0.0 – Minecraft 1.21.1 (NeoForge)
 
