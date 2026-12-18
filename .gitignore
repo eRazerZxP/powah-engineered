@@ -6,6 +6,7 @@ out/
 # Dev runs (worlds, logs, configs created by runClient/runServer)
 run/
 runs/
+tools/
 
 # IntelliJ IDEA
 .idea/
