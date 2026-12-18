@@ -1,0 +1,70 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "${mod_license}"
+issueTrackerURL = "${mod_issues_url}"
+
+[[mods]]
+modId = "${mod_id}"
+version = "${mod_version}"
+displayName = "${mod_name}"
+authors = "${mod_authors}"
+displayURL = "${mod_url}"
+description = '''
+An addon for Powah that makes the reactor more demanding and gives the Energizing Orb a proper GUI.
+
+Reactor:
+- Coolant is consumed while the reactor runs; bigger coolant tank (64,000 mB)
+- Optional with Mekanism: the reactor produces Spent Nuclear Waste into its own tank and shuts down when it is full
+
+Energizing Orb:
+- GUI with import/export side configuration
+- Batch mode with up to 64 items per slot
+- Filter slots via JEI ghost items and hopper-like auto export
+- JEI integration: recipe lookup and recipe transfer
+- Jade integration: reactor status, coolant usage, waste, orb progress and side modes
+'''
+
+[[mixins]]
+config = "${mod_id}.mixins.json"
+
+[[dependencies.${mod_id}]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.${mod_id}]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,1.21.2)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.${mod_id}]]
+modId = "powah"
+type = "required"
+versionRange = "[6.2,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.${mod_id}]]
+modId = "jei"
+type = "optional"
+versionRange = "[19,)"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies.${mod_id}]]
+modId = "jade"
+type = "optional"
+versionRange = "[15,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.${mod_id}]]
+modId = "mekanism"
+type = "optional"
+versionRange = "[10.7,)"
+ordering = "AFTER"
+side = "BOTH"

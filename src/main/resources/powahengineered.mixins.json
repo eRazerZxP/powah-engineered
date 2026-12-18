@@ -1,0 +1,18 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "io.github.erazerzxp.powahengineered.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "ReactorTileMixin",
+    "EnergizingOrbTileMixin",
+    "AbstractTickableTileMixin",
+    "AbstractTileEntityMixin"
+  ],
+  "client": [
+    "client.ReactorScreenMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
