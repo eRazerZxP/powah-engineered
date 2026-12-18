@@ -2,13 +2,13 @@
   "message.powahengineered.status.header": "== Reactor status ==",
   "message.powahengineered.status.waste": "Spent nuclear waste: %s / %s mB",
   "message.powahengineered.status.coolant": "Coolant: %s / %s mB (usage: %s mB/s)",
-  "message.powahengineered.status.blocked": "Reactor halted: waste tank full or no coolant!",
+  "message.powahengineered.status.blocked": "Reactor stopped: waste tank full or no coolant!",
   "powahengineered.configuration.coolant": "Coolant",
   "gui.powahengineered.energizing_orb": "Energizing Orb",
   "powahengineered.configuration.energizing_orb": "Energizing Orb",
   "gui.powahengineered.batch.name": "Batch mode",
   "gui.powahengineered.batch.desc": "Up to 64 items per input slot, processed one after another.",
-  "gui.powahengineered.waste.desc": "Full tank = reactor stops. Pump it out with Mekanism tubes.",
+  "gui.powahengineered.waste.desc": "Remove Waste with Mekanism tubes.",
   "powahengineered.configuration.mekanism_waste": "Nuclear Waste (Mekanism)",
   "jade.powahengineered.status": "Status: %s",
   "jade.powahengineered.running": "Running",
@@ -33,5 +33,8 @@
   "jade.powahengineered.filters": "Filtered slots: %s",
   "gui.powahengineered.filter_mode.name": "Filter",
   "gui.powahengineered.filter_mode.desc": "While on, lock each input slot to one item: drag it from JEI onto the slot, or right-click the slot while holding the item. Off: filters are hidden and every slot takes anything again.",
-  "jade.powahengineered.filter_mode": "Filter: %s"
+  "jade.powahengineered.filter_mode": "Filter: %s",
+  "gui.powahengineered.import.name": "Auto import",
+  "gui.powahengineered.import.desc": "Pulls inputs from adjacent inventories on Receive sides (and Rec/Ext sides while auto export is off), following filters and batch rules.",
+  "jade.powahengineered.auto_import": "Auto import: %s"
 }

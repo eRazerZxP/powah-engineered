@@ -38,6 +38,7 @@ public enum OrbJadeProvider implements IBlockComponentProvider, IServerDataProvi
     private static final String FILTER_MODE = "filter_mode";
     private static final String SIDES = "sides";        // SideMode id per Direction#get3DDataValue
     private static final String EXPORT = "export";
+    private static final String IMPORT = "import";
     private static final String FILTERS = "filters";    // number of filtered input slots
 
     @Override
@@ -65,6 +66,7 @@ public enum OrbJadeProvider implements IBlockComponentProvider, IServerDataProvi
         tag.putBoolean(BATCH, settings.batch());
         tag.putBoolean(FILTER_MODE, settings.filterMode());
         tag.putBoolean(EXPORT, settings.autoExport());
+        tag.putBoolean(IMPORT, settings.autoImport());
         int filters = 0;
         for (int slot = OrbLogic.FIRST_INPUT; slot <= OrbLogic.LAST_INPUT; slot++) {
             if (settings.filter(slot) != Items.AIR) filters++;
@@ -97,6 +99,7 @@ public enum OrbJadeProvider implements IBlockComponentProvider, IServerDataProvi
         tooltip.add(Component.translatable("jade.powahengineered.batch", onOff(tag.getBoolean(BATCH))));
         tooltip.add(Component.translatable("jade.powahengineered.filter_mode", onOff(tag.getBoolean(FILTER_MODE))));
 
+        tooltip.add(Component.translatable("jade.powahengineered.auto_import", onOff(tag.getBoolean(IMPORT))));
         tooltip.add(Component.translatable("jade.powahengineered.auto_export", onOff(tag.getBoolean(EXPORT))));
         if (tag.getInt(FILTERS) > 0) {
             tooltip.add(Component.translatable("jade.powahengineered.filters", tag.getInt(FILTERS)));

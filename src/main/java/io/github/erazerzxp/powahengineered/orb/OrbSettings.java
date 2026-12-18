@@ -21,19 +21,22 @@ import java.util.List;
  * @param filterMode filters are only active (and can only be set) while this is on.
  *                   Switching it off keeps the stored filters but ignores them.
  * @param autoExport push finished items into adjacent inventories like a hopper
+ * @param autoImport pull inputs from adjacent inventories on Receive sides (and Rec/Ext sides while auto export is off)
  */
-public record OrbSettings(boolean batch, List<Integer> sides, List<Item> filters, boolean filterMode, boolean autoExport) {
+public record OrbSettings(boolean batch, List<Integer> sides, List<Item> filters, boolean filterMode, boolean autoExport,
+                          boolean autoImport) {
     private static final List<Item> EMPTY_ITEMS = Collections.nCopies(6, Items.AIR);
 
     public static final OrbSettings DEFAULT = new OrbSettings(false,
-            Collections.nCopies(6, SideMode.BOTH.ordinal()), EMPTY_ITEMS, false, false);
+            Collections.nCopies(6, SideMode.BOTH.ordinal()), EMPTY_ITEMS, false, false, false);
 
     public static final Codec<OrbSettings> CODEC = RecordCodecBuilder.create(i -> i.group(
             Codec.BOOL.optionalFieldOf("batch", false).forGetter(OrbSettings::batch),
             Codec.INT.listOf().optionalFieldOf("sides", DEFAULT.sides).forGetter(OrbSettings::sides),
             BuiltInRegistries.ITEM.byNameCodec().listOf().optionalFieldOf("filters", EMPTY_ITEMS).forGetter(OrbSettings::filters),
             Codec.BOOL.optionalFieldOf("filter_mode", false).forGetter(OrbSettings::filterMode),
-            Codec.BOOL.optionalFieldOf("auto_export", false).forGetter(OrbSettings::autoExport)
+            Codec.BOOL.optionalFieldOf("auto_export", false).forGetter(OrbSettings::autoExport),
+            Codec.BOOL.optionalFieldOf("auto_import", false).forGetter(OrbSettings::autoImport)
     ).apply(i, OrbSettings::new));
 
     public SideMode side(@Nullable Direction dir) {
@@ -54,14 +57,14 @@ public record OrbSettings(boolean batch, List<Integer> sides, List<Item> filters
     }
 
     public OrbSettings withBatch(boolean value) {
-        return new OrbSettings(value, sides, filters, filterMode, autoExport);
+        return new OrbSettings(value, sides, filters, filterMode, autoExport, autoImport);
     }
 
     public OrbSettings withSide(Direction dir, SideMode mode) {
         List<Integer> list = new ArrayList<>(6);
         for (int i = 0; i < 6; i++) list.add(i < sides.size() ? sides.get(i) : SideMode.BOTH.ordinal());
         list.set(dir.get3DDataValue(), mode.ordinal());
-        return new OrbSettings(batch, List.copyOf(list), filters, filterMode, autoExport);
+        return new OrbSettings(batch, List.copyOf(list), filters, filterMode, autoExport, autoImport);
     }
 
     /** Sets or removes (AIR) the filter of input slot 1-6. */
@@ -69,14 +72,18 @@ public record OrbSettings(boolean batch, List<Integer> sides, List<Item> filters
         List<Item> list = new ArrayList<>(6);
         for (int i = 0; i < 6; i++) list.add(i < filters.size() ? filters.get(i) : Items.AIR);
         list.set(slot - 1, item);
-        return new OrbSettings(batch, sides, List.copyOf(list), filterMode, autoExport);
+        return new OrbSettings(batch, sides, List.copyOf(list), filterMode, autoExport, autoImport);
     }
 
     public OrbSettings withFilterMode(boolean value) {
-        return new OrbSettings(batch, sides, filters, value, autoExport);
+        return new OrbSettings(batch, sides, filters, value, autoExport, autoImport);
+    }
+
+    public OrbSettings withAutoImport(boolean value) {
+        return new OrbSettings(batch, sides, filters, filterMode, autoExport, value);
     }
 
     public OrbSettings withAutoExport(boolean value) {
-        return new OrbSettings(batch, sides, filters, filterMode, value);
+        return new OrbSettings(batch, sides, filters, filterMode, value, autoImport);
     }
 }

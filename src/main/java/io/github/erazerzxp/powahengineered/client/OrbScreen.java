@@ -42,10 +42,13 @@ public class OrbScreen extends AbstractContainerScreen<OrbMenu> {
     private static final Texture FILTER_OFF = new Texture(TEXTURE, 8, 8, 200, 0);
     private static final Texture EXPORT_ON = new Texture(TEXTURE, 8, 8, 208, 0);
     private static final Texture EXPORT_OFF = new Texture(TEXTURE, 8, 8, 216, 0);
+    private static final Texture IMPORT_ON = new Texture(TEXTURE, 8, 8, 224, 0);
+    private static final Texture IMPORT_OFF = new Texture(TEXTURE, 8, 8, 232, 0);
 
     private IconButton batchButton = null;
     private IconButton filterButton = null;
     private IconButton exportButton = null;
+    private IconButton importButton = null;
     /** Swallow the mouse release after setting a filter, otherwise vanilla would still drop an item. */
     private boolean skipRelease = false;
     private final IconButton[] sideButtons = new IconButton[6];
@@ -91,6 +94,16 @@ public class OrbScreen extends AbstractContainerScreen<OrbMenu> {
                                         .withStyle(menu.autoExport() ? ChatFormatting.GREEN : ChatFormatting.RED)),
                         Component.translatable("gui.powahengineered.export.desc").withStyle(ChatFormatting.DARK_GRAY))));
 
+        // below that: auto import on/off (blue up arrow = on)
+        importButton = addRenderableWidget(new IconButton(leftPos - 11, topPos + 70,
+                menu.autoImport() ? IMPORT_ON : IMPORT_OFF, b -> click(OrbMenu.BTN_IMPORT), this)
+                .setTooltipSupplier(() -> List.of(
+                        Component.translatable("gui.powahengineered.import.name").withStyle(ChatFormatting.GRAY)
+                                .append(": ")
+                                .append(Component.translatable(menu.autoImport() ? "info.lollipop.on" : "info.lollipop.off")
+                                        .withStyle(menu.autoImport() ? ChatFormatting.GREEN : ChatFormatting.RED)),
+                        Component.translatable("gui.powahengineered.import.desc").withStyle(ChatFormatting.DARK_GRAY))));
+
         // outside on the right: side cross like Powah's energy cells
         int[][] offsets = {{0, 6}, {0, -6}, {0, 0}, {6, 6}, {-6, 0}, {6, 0}}; // index = Direction#get3DDataValue
         for (int i = 0; i < 6; i++) {
@@ -132,6 +145,7 @@ public class OrbScreen extends AbstractContainerScreen<OrbMenu> {
         if (batchButton != null) batchButton.setTexture(Textures.REACTOR_GEN_MODE.get(menu.batch()));
         if (filterButton != null) filterButton.setTexture(menu.filterMode() ? FILTER_ON : FILTER_OFF);
         if (exportButton != null) exportButton.setTexture(menu.autoExport() ? EXPORT_ON : EXPORT_OFF);
+        if (importButton != null) importButton.setTexture(menu.autoImport() ? IMPORT_ON : IMPORT_OFF);
         for (int i = 0; i < 6; i++) {
             if (sideButtons[i] != null) {
                 sideButtons[i].setTexture(Texture.CONFIG.get(toTransfer(menu.side(Direction.from3DDataValue(i)))));
@@ -233,6 +247,7 @@ public class OrbScreen extends AbstractContainerScreen<OrbMenu> {
         Textures.REACTOR_GEN_MODE_BG.draw(g, batchButton.getX() - 4, batchButton.getY() - 4);
         Textures.REACTOR_GEN_MODE_BG.draw(g, filterButton.getX() - 4, filterButton.getY() - 4);
         Textures.REACTOR_GEN_MODE_BG.draw(g, exportButton.getX() - 4, exportButton.getY() - 4);
+        Textures.REACTOR_GEN_MODE_BG.draw(g, importButton.getX() - 4, importButton.getY() - 4);
         Texture.CONFIG_BTN_BG.draw(g, leftPos + imageWidth, topPos + 4);
 
         // filter mode: ghost result in the empty output if the filters form a valid recipe
@@ -277,6 +292,7 @@ public class OrbScreen extends AbstractContainerScreen<OrbMenu> {
         areas.add(new Rect2i(leftPos - 15, topPos + 6, bg.getWidth(), bg.getHeight()));
         areas.add(new Rect2i(leftPos - 15, topPos + 26, bg.getWidth(), bg.getHeight()));
         areas.add(new Rect2i(leftPos - 15, topPos + 46, bg.getWidth(), bg.getHeight()));
+        areas.add(new Rect2i(leftPos - 15, topPos + 66, bg.getWidth(), bg.getHeight()));
         areas.add(new Rect2i(leftPos + imageWidth, topPos + 4, Texture.CONFIG_BTN_BG.getWidth(), Texture.CONFIG_BTN_BG.getHeight()));
         return areas;
     }

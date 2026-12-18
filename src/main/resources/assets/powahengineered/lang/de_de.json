@@ -33,5 +33,8 @@
   "jade.powahengineered.filters": "Slots mit Filter: %s",
   "gui.powahengineered.filter_mode.name": "Filter",
   "gui.powahengineered.filter_mode.desc": "An: Jeden Eingabeslot auf ein Item festlegen, entweder aus JEI auf den Slot ziehen oder mit dem Item am Mauszeiger rechtsklicken. Aus: Filter sind ausgeblendet und jeder Slot nimmt wieder alles an.",
-  "jade.powahengineered.filter_mode": "Filter: %s"
+  "jade.powahengineered.filter_mode": "Filter: %s",
+  "gui.powahengineered.import.name": "Auto-Import",
+  "gui.powahengineered.import.desc": "Zieht Eingaben aus angrenzenden Inventaren auf Seiten mit Annehmen (und Ausgeben/Annehmen, solange Auto-Export aus ist). Filter und Batch-Regeln gelten dabei.",
+  "jade.powahengineered.auto_import": "Auto-Import: %s"
 }

@@ -6,7 +6,6 @@ out/
 # Dev runs (worlds, logs, configs created by runClient/runServer)
 run/
 runs/
-tools/
 
 # IntelliJ IDEA
 .idea/
@@ -27,3 +26,6 @@ Thumbs.db
 
 # Keep the Gradle wrapper jar
 !gradle/wrapper/gradle-wrapper.jar
+
+# Local helper scripts (not part of the mod)
+tools/

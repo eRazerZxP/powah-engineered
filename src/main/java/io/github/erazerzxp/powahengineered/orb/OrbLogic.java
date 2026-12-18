@@ -216,9 +216,52 @@ public final class OrbLogic {
     /** Called every tick for each orb (server only). */
     public static void serverTick(EnergizingOrbTile tile, Level level) {
         if (level.isClientSide || !Config.orbEnabled()) return;
-        if (level.getGameTime() % Config.ORB_EXPORT_INTERVAL.get() != 0) return;
         OrbSettings settings = settings(tile);
-        if (settings.autoExport()) autoExport(tile, level, settings);
+        long time = level.getGameTime();
+        if (settings.autoExport() && time % Config.ORB_EXPORT_INTERVAL.get() == 0) autoExport(tile, level, settings);
+        if (settings.autoImport() && time % Config.ORB_IMPORT_INTERVAL.get() == 0) autoImport(tile, level, settings);
+    }
+
+    /**
+     * Pulls inputs from adjacent inventories, with the same rules as pipes (filters, batch, no spreading).
+     * Receive sides always; Rec/Ext sides only while auto export is off, otherwise the orb would pull
+     * its own exported items straight back in.
+     */
+    private static void autoImport(EnergizingOrbTile tile, Level level, OrbSettings settings) {
+        int budget = Config.ORB_IMPORT_AMOUNT.get();
+        OrbView view = view(tile);
+
+        for (Direction dir : Direction.values()) {
+            if (budget <= 0) return;
+            SideMode mode = settings.side(dir);
+            if (!mode.canInput() || (mode.canOutput() && settings.autoExport())) continue;
+            BlockPos target = tile.getBlockPos().relative(dir);
+            if (!level.isLoaded(target)) continue;
+            IItemHandler source = level.getCapability(Capabilities.ItemHandler.BLOCK, target, dir.getOpposite());
+            if (source == null) continue;
+
+            for (int s = 0; s < source.getSlots() && budget > 0; s++) {
+                ItemStack offer = source.extractItem(s, budget, true);
+                if (!offer.isEmpty()) budget -= pullFrom(tile, view, source, s, offer, budget);
+            }
+        }
+    }
+
+    /** Moves items from one source slot into the orb's input slots; returns the number of items moved. */
+    private static int pullFrom(EnergizingOrbTile tile, OrbView view, IItemHandler source, int sourceSlot, ItemStack offer, int budget) {
+        Inventory inv = tile.getInventory();
+        int moved = 0;
+        for (int slot = FIRST_INPUT; slot <= LAST_INPUT && moved < budget && !offer.isEmpty(); slot++) {
+            int accept = Math.min(acceptAmount(view, slot, offer), Math.min(offer.getCount(), budget - moved));
+            if (accept <= 0) continue;
+            ItemStack got = source.extractItem(sourceSlot, accept, false);
+            if (got.isEmpty()) break;
+            ItemStack current = inv.getStackInSlot(slot);
+            inv.setStackInSlot(slot, current.isEmpty() ? got : current.copyWithCount(current.getCount() + got.getCount()));
+            moved += got.getCount();
+            offer = withCount(offer, offer.getCount() - got.getCount());
+        }
+        return moved;
     }
 
     /** Pushes the output into adjacent inventories on Extract / Rec-Ext sides, like a hopper. */

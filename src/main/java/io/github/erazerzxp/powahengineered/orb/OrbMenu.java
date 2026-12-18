@@ -32,12 +32,14 @@ public class OrbMenu extends AbstractContainerMenu implements OrbView {
     public static final int DATA_FILTER_MODE = 27; // filter mode on/off
     public static final int DATA_EXPORT = 28;      // auto export on/off
     public static final int DATA_FILTER_RESULT = 29; // 29..30: item id of the recipe the filters form, lo/hi
-    public static final int DATA_COUNT = 31;
+    public static final int DATA_IMPORT = 31;      // auto import on/off
+    public static final int DATA_COUNT = 32;
 
     // Button ids for clickMenuButton (no custom network packet needed)
     public static final int BTN_BATCH = 0;
     public static final int BTN_FILTER_MODE = 1;
     public static final int BTN_EXPORT = 2;
+    public static final int BTN_IMPORT = 3;
     public static final int BTN_SIDE = 10; // + Direction#get3DDataValue
     public static final int BTN_SIDE_ALL = 20;
 
@@ -138,6 +140,10 @@ public class OrbMenu extends AbstractContainerMenu implements OrbView {
         return data.get(DATA_EXPORT) != 0;
     }
 
+    public boolean autoImport() {
+        return data.get(DATA_IMPORT) != 0;
+    }
+
     /** Server: called by the network payload when a JEI ghost item is dropped on (or removed from) a slot. */
     public void setFilter(int slot, ItemStack stack) {
         if (tile != null) OrbLogic.setFilter(tile, slot, stack);
@@ -195,6 +201,8 @@ public class OrbMenu extends AbstractContainerMenu implements OrbView {
             OrbLogic.setSettings(tile, s.withFilterMode(!s.filterMode()));
         } else if (id == BTN_EXPORT) {
             OrbLogic.setSettings(tile, s.withAutoExport(!s.autoExport()));
+        } else if (id == BTN_IMPORT) {
+            OrbLogic.setSettings(tile, s.withAutoImport(!s.autoImport()));
         } else if (id >= BTN_SIDE && id < BTN_SIDE + 6) {
             Direction dir = Direction.from3DDataValue(id - BTN_SIDE);
             OrbLogic.setSettings(tile, s.withSide(dir, s.side(dir).next()));
@@ -324,6 +332,7 @@ public class OrbMenu extends AbstractContainerMenu implements OrbView {
             if (index == DATA_BATCH) return s.batch() ? 1 : 0;
             if (index == DATA_FILTER_MODE) return s.filterMode() ? 1 : 0;
             if (index == DATA_EXPORT) return s.autoExport() ? 1 : 0;
+            if (index == DATA_IMPORT) return s.autoImport() ? 1 : 0;
             if (index == DATA_FILTER_RESULT) return filterResultId(s) & 0x7FFF;
             if (index == DATA_FILTER_RESULT + 1) return (filterResultId(s) >> 15) & 0x7FFF;
             if (index >= DATA_SIDES && index < DATA_SIDES + 6) {

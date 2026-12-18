@@ -88,6 +88,14 @@ public final class Config {
             .comment("Auto export: maximum items per push (a hopper moves 1)")
             .defineInRange("exportAmount", 64, 1, 64);
 
+    public static final ModConfigSpec.IntValue ORB_IMPORT_INTERVAL = BUILDER
+            .comment("Auto import: ticks between two pulls (a hopper uses 8)")
+            .defineInRange("importInterval", 8, 1, 1200);
+
+    public static final ModConfigSpec.IntValue ORB_IMPORT_AMOUNT = BUILDER
+            .comment("Auto import: maximum items per pull (a hopper moves 1)")
+            .defineInRange("importAmount", 64, 1, 384);
+
     static {
         BUILDER.pop();
     }
